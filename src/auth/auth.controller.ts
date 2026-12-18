@@ -1,4 +1,4 @@
- import {
+import {
   Body,
   Controller,
   Get,
@@ -6,12 +6,17 @@
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { IsEmail, IsString, MinLength } from 'class-validator';
 import type { Request } from 'express';
 import { AuthService } from './auth.service.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 
 class AuthCredentialsDto {
+  @IsEmail()
   email!: string;
+
+  @IsString()
+  @MinLength(6)
   password!: string;
 }
 
