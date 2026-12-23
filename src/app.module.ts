@@ -5,6 +5,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ObserveModule } from './observe.js';
 import { AuthModule } from './auth/auth.module.js';
+import { WeatherModule } from './Weather/weather.module.js';
 
 @Module({
   imports: [
@@ -17,7 +18,7 @@ import { AuthModule } from './auth/auth.module.js';
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'Firstproject',
     }),
-TypeOrmModule.forRootAsync({
+    TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
@@ -31,6 +32,7 @@ TypeOrmModule.forRootAsync({
       }),
     }),
     AuthModule,
+    WeatherModule,
   ],
   controllers: [AppController],
   providers: [AppService],
